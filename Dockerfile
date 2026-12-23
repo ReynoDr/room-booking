@@ -4,7 +4,8 @@ WORKDIR /srv
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip is not needed at runtime, so it does not stay in the image.
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 
 COPY alembic.ini .
 COPY migrations migrations
